@@ -6,6 +6,7 @@ const path = require('path');
 
 const TEX = path.join(__dirname, '../kirill_kashin_resume.tex');
 const OUT = path.join(__dirname, '../site/resume.html');
+const ru = require('../site/resume.ru.json');
 
 let src = fs.readFileSync(TEX, 'utf8');
 
@@ -171,13 +172,13 @@ function renderEntry(e) {
     </div>`;
 }
 
-function renderSection(sec) {
-  const name = sec.name;
+function renderSection(sec, locale) {
+  const name = locale?.sections[sec.name] || sec.name;
 
-  if (name === 'Core Skills') {
+  if (sec.name === 'Core Skills') {
     const skills = parseSkills(sec.body);
     const items = skills.map(s =>
-      `<p><strong>${s.key}:</strong> ${s.value}</p>`
+      `<p><strong>${locale?.skills[s.key] || s.key}:</strong> ${locale?.values[s.key] || s.value}</p>`
     ).join('\n');
     return `
   <section>
@@ -188,7 +189,7 @@ function renderSection(sec) {
   </section>`;
   }
 
-  const entries = parseEntries(sec.body);
+  const entries = locale?.entries[sec.name] || parseEntries(sec.body);
   return `
   <section>
     <h2>${name}</h2>
@@ -204,7 +205,7 @@ const contactsHtml = header.contacts
   .map(c => `<a href="${c.url}">${c.text}</a>`)
   .join(' <span class="sep">|</span> ');
 
-const sectionsHtml = sections.map(renderSection).join('\n');
+const sectionsHtml = locale => sections.map(sec => renderSection(sec, locale)).join('\n');
 
 const html = `<!doctype html>
 <html lang="en">
@@ -212,7 +213,6 @@ const html = `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${header.name} — Resume</title>
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preload" href="/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cmu-serif-700-roman.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
@@ -221,29 +221,36 @@ const html = `<!doctype html>
   <body>
     <div class="layout">
       <header>
-        <nav>
-          <a href="./">about me</a>
-          <span class="nav-sep">|</span>
-          <a href="./resume.html" class="active">resume</a>
+        <nav aria-label="Main">
+          <a id="about-link" href="./?lang=en">About me</a>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <a id="resume-link" href="./resume.html?lang=en" aria-current="page" class="active">Resume</a>
+          <span id="languages" role="group" aria-label="Language">
+            <a href="?lang=en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="?lang=ru" lang="ru" data-lang="ru" aria-label="Русский">RU</a>
+          </span>
         </nav>
       </header>
       <hr />
     </div>
 
-    <div class="resume">
+    <div class="resume" role="main">
       <div class="resume-header">
-        <h1>${header.name}</h1>
+        <h1 data-ru="${ru.name}">${header.name}</h1>
         <div class="resume-contacts">
           ${contactsHtml}
         </div>
       </div>
 
-      ${sectionsHtml}
+      <div id="resume-sections">${sectionsHtml()}</div>
+      <template id="resume-translation">${sectionsHtml(ru)}</template>
 
       <div class="resume-footer">
         <a href="./resume.pdf">Download PDF</a>
       </div>
     </div>
+    <script type="module" src="./resume.js"></script>
   </body>
 </html>
 `;
