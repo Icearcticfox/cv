@@ -66,8 +66,10 @@ order.onclick = () => {
   else url.searchParams.set('order', 'desc');
   url.hash = '';
   history.replaceState(null, '', url);
+  // Keep the intro still, but restart at the top when sorting mid-story.
+  const top = stages.getBoundingClientRect().top > 0 ? window.scrollY : 0;
   sort(!reverse);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, top);
 };
 function scrub(event) {
   const box = track.getBoundingClientRect();
