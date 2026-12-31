@@ -54,7 +54,10 @@ function sort(descending) {
   );
   stages.append(...groups.map((g) => g.section));
   dates.append(...groups.map((g) => g.link));
-  order.textContent = reverse ? 'Oldest first' : 'Newest first';
+  order.dataset.direction = reverse ? 'desc' : 'asc';
+  order.title = reverse ? 'Oldest first' : 'Newest first';
+  order.setAttribute('aria-label', order.title);
+  order.textContent = '';
   update();
 }
 order.onclick = () => {
