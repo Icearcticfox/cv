@@ -1,96 +1,5 @@
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-@font-face {
-  font-family: "CMU Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url('/fonts/cmu-serif-500-roman.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: "CMU Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: block;
-  src: url('/fonts/cmu-serif-500-italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: "CMU Serif";
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  src: url('/fonts/cmu-serif-700-roman.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: "CMU Serif";
-  font-style: italic;
-  font-weight: 700;
-  font-display: block;
-  src: url('/fonts/cmu-serif-700-italic.woff2') format('woff2');
-}
-
-body {
-  margin: 0;
-  background: #fff;
-  color: #212529;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.layout {
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: 0 8px;
-}
-
-/* Header */
-header {
-  padding: 16px 0 8px;
-}
-
-nav {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-}
-
-nav a {
-  font-size: 0.95rem;
-  color: #1175e2;
-  text-decoration: none;
-}
-
-nav a:hover {
-  text-decoration: underline;
-}
-
-nav a.active {
-  color: #212529;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.nav-sep {
-  color: #aaa;
-  font-size: 0.95rem;
-}
-
-/* Divider */
-hr {
-  border: none;
-  border-top: 1px solid #e0e0e0;
-  margin: 8px 0 24px;
-}
-
-/* About content */
 main {
-  font-family: "CMU Serif", "Times New Roman", Times, serif;
+  font-family: 'CMU Serif', 'Times New Roman', Times, serif;
   font-size: 1.1rem;
   line-height: 1.7;
   color: #1a1a1a;
@@ -101,7 +10,7 @@ p {
 }
 
 main h2 {
-  font-family: "CMU Serif", "Times New Roman", Times, serif;
+  font-family: 'CMU Serif', 'Times New Roman', Times, serif;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -110,7 +19,7 @@ main h2 {
 }
 
 main h3 {
-  font-family: "CMU Serif", "Times New Roman", Times, serif;
+  font-family: 'CMU Serif', 'Times New Roman', Times, serif;
   font-size: 1.1rem;
   font-weight: 700;
   margin: 20px 0 6px;
@@ -126,7 +35,120 @@ main code {
   color: #1a1a1a;
 }
 
-/* Wider layout for prose pages — resume is unaffected */
-.layout-prose {
-  max-width: 42rem;
+.timeline {
+  position: sticky;
+  top: 24px;
+  height: 0;
+  z-index: 1;
+}
+.timeline nav {
+  display: block;
+  position: absolute;
+  right: calc(100% + 24px);
+  text-align: center;
+}
+.timeline button,
+.timeline a {
+  display: block;
+  font:
+    normal 1rem/42px 'CMU Serif',
+    serif;
+  color: #666;
+  width: 60px;
+}
+.timeline button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font: 1.1rem/36px system-ui;
+}
+.timeline a[aria-current] {
+  font-weight: bold;
+  color: #111;
+}
+.timeline button:hover,
+.timeline a:hover {
+  color: #1175e2;
+}
+.years {
+  position: relative;
+}
+.track {
+  position: absolute;
+  top: 21px;
+  bottom: 21px;
+  left: -13px;
+  width: 22px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.track:before,
+.track:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.track:before {
+  height: 100%;
+  width: 1px;
+  top: 50%;
+  background: #ddd;
+}
+.track:after {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  top: var(--progress, 0%);
+  background: #333;
+}
+#stages section,
+#shared-monitoring {
+  scroll-margin-top: 20px;
+}
+@media (max-width: 980px), (max-height: 300px) {
+  .timeline {
+    height: auto;
+    top: 0;
+    background: white;
+    margin: -12px 0 12px;
+  }
+  .timeline nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    max-width: 370px;
+  }
+  .timeline button {
+    order: 1;
+    width: 34px;
+  }
+  .years {
+    flex: 1;
+  }
+  #dates {
+    display: flex;
+  }
+  .timeline a {
+    width: 20%;
+    line-height: 38px;
+  }
+  .track {
+    display: none;
+  }
+  .timeline a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #stages section,
+  #shared-monitoring {
+    scroll-margin-top: 54px;
+  }
+}
+@media print {
+  .timeline {
+    display: none;
+  }
 }

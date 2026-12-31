@@ -13,24 +13,37 @@
     <link rel="prefetch" href="/fonts/cmu-serif-700-roman.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="prefetch" href="/fonts/cmu-serif-500-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="prefetch" href="/fonts/cmu-serif-700-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./about.css" />
+    <script type="module" src="./about.js"></script>
   </head>
   <body>
     <div class="layout">
       <header>
-        <nav>
-          <a href="./" class="active">about me</a>
-          <span class="nav-sep">|</span>
-          <a href="./resume.html">resume</a>
+        <nav aria-label="Main">
+          <a id="about-link" aria-current="page" class="active" href="./">About me</a>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <a id="resume-link" href="./resume.html">Resume</a>
         </nav>
       </header>
       <hr />
     </div>
 
     <div class="layout layout-prose">
+      <aside class="timeline" hidden>
+        <nav aria-label="Career timeline">
+          <button type="button" id="order" aria-label="Newest first" title="Newest first">↑</button>
+          <div class="years">
+            <div class="track" role="slider" tabindex="0" aria-label="Career timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            <div id="dates"></div>
+          </div>
+        </nav>
+      </aside>
       <main>
         <p>I am an SRE Engineer with a background in technical support, DevOps, Kubernetes, CI/CD, production platforms, and observability. My engineering path started with customer incidents, alerts, and technical problem analysis, then moved into DevOps and later into a more complete SRE practice with SLOs, postmortems, on-call, and service ownership. I have always been interested in the area where technical problems directly affect users or business processes, so most of my experience is connected with incident management, monitoring, automation, infrastructure, and improving production processes.</p>
 
+        <div id="stages">
+        <section id="year-2017" data-year="2017">
         <h2>Starting in Technical Support</h2>
         <p>My path started in technical support at Tinkoff, where I worked with incident management, alerts, and technical problems affecting customers. This was not a first-line or second-line support team. Our work was closer to incident management and technical support for incidents that could affect a small number of users, hundreds of thousands of customers, or sometimes all users of a service.</p>
         <p>At that time, the company was very focused on customer experience and public feedback. For example, if a complaint with a low rating appeared on a major banking review website, it automatically became a high-priority case. At the same time, the company was actively developing chat support inside the mobile app, which created a large number of new requests and increased the load on support teams.</p>
@@ -53,6 +66,8 @@
         <p>The team grew from around five people in the office to twenty, and later to thirty, with office-based leads and remote operational specialists. Because of budget limits, we could not rely only on candidates with strong technical skills. Training became very important. I was responsible for preparing and running a two-week onboarding course: tests, video materials, analysis of real cases, and incident management training.</p>
         <p>When the process became stable enough, the knowledge base started to live and grow every day. The main knowledge was moved into tests, videos, and training materials. At some point, I had to choose whether to continue growing as a manager and focus more on soft skills, or to go deeper into the technical side. I chose the second option.</p>
 
+        </section>
+        <section id="year-2019" data-year="2019">
         <h2>Moving to DevOps</h2>
         <p>The next stage was a DevOps team that supported the internal CRM platform called TCRM — Tinkoff Customer Relationship Management. This system was built to replace Siebel, the old CRM system where call center operators performed almost all actions for customers.</p>
         <p>Through TCRM, operators could reissue or block a card, transfer money, open a product, update customer information, create a service request, and perform many other operations. The system was integrated with almost the whole ecosystem: banking products, insurance, investments, travel, tickets, credit history checks, debts, fines, and other services.</p>
@@ -83,6 +98,8 @@
         <p>In that situation, many questions appear at once: why the errors were not caught during deployment, whether to roll back immediately, or whether to investigate the exact reason first. But the procedure is the procedure. I wrote a message about the incident in the common incident channel, collected the impact from logs and dashboards at the same time, and called the tech lead, who had left the office about 15 minutes earlier. Luckily, he lived close to the office.</p>
         <p>After that, we rolled back the release together. I waited for his confirmation on the key actions because I did not have enough experience yet. It felt like everything was happening very fast, and there was never enough time. In reality, the incident lasted around 30–40 minutes. It was a good lesson: not because outages stopped being scary after that, but because I understood how this process feels from the inside and what I needed to do to act more confidently.</p>
 
+        </section>
+        <section id="year-2021" data-year="2021">
         <h2>First Experience with Kubernetes and Kustomize</h2>
         <p>The migration from Rancher did not happen at once. It took time to fully understand the limits of Rancher v1, especially its overlay network, which did not handle the growing number of containers well. Kubernetes became the target direction, but a migration of this size took more than two years.</p>
         <p>My first practical experience with Kubernetes, actually through Rancher 2.0, started with feature environments for frontend applications. The idea was that every developer could create a branch and deploy it as a separate application with a unique URL.</p>
@@ -134,6 +151,8 @@
         <p>Canary deployment also evolved. It was migrated into a single application and started from GitLab pipelines as a separate job. We also used downstream and generated pipelines to manage more complex CI/CD scenarios.</p>
         <p>Kubernetes resource management was another important area. Because capacity was limited, we had to define requests and limits carefully. In general, the approach was to make requests equal to limits, so resources were guaranteed for services and behavior was more predictable.</p>
 
+        </section>
+        <section id="year-2023" data-year="2023">
         <h2>Criteo, Observability, and Zabbix Migration</h2>
         <p>I currently work at Criteo on the Observability team. My focus areas are monitoring, alerting, SLOs, Grafana, Prometheus/VictoriaMetrics, logging, automation, and infrastructure processes.</p>
         <p>One of the major projects was migrating teams from the legacy alerting stack, including Zabbix. As part of the merger and infrastructure consolidation, we had to help many teams move to a new monitoring and alerting approach, and unify tools, configurations, and processes. In my resume, I describe this as migrating 50+ teams and a large alert volume from Zabbix to the new system.</p>
@@ -146,6 +165,8 @@
         <p>One example is an investigation of an rsyslog problem in a multi-DC log pipeline. On some bare-metal nodes, throughput started to degrade under peak load. The problem was not caused by a single parameter. It involved NIC IRQ distribution, queue parallelism, memory pressure, and process behavior under load. In perf, we saw that page faults dominated, and there were also issues with queues and message processing.</p>
         <p>The solution included comparing problematic nodes with healthy ones, checking IRQ distribution, analyzing rsyslog behavior, tuning imptcp and queue dequeue parameters, reducing queue parallelism, and rebalancing interrupts. For me, this is a good example of an SRE task where it is not enough to know one tool. You need to follow the whole path from symptoms on a dashboard down to the Linux system level.</p>
 
+        </section>
+        <section id="year-2026" data-year="2026">
         <h3 id="shared-monitoring">A Shared Observability Platform</h3>
         <p>In July 2026, I joined TechOps. I had spent the previous few months handing over part of our monitoring infrastructure to the team. As it turned out, I got to take part in the handover from both sides.</p>
         <p>One of the first things I did was go through the Prometheus and Alertmanager configurations with my colleagues. We had more than nine projects, some with several Kubernetes clusters in different regions. It made sense for each team to decide how long to keep its metrics and who should be on call. What made less sense was fixing the same Kubernetes alert in one project and then having to remember where else we had a copy of it.</p>
@@ -153,6 +174,8 @@
         <p>There was one thing I wanted to keep from the old setup. If I wanted to try a new version of Prometheus in a development cluster, I could do it without coordinating an upgrade with all the other teams. Each project already had a Kubernetes cluster called <code>common</code> for shared infrastructure services, so we decided to run a separate instance of Argo CD there for each project.</p>
         <p>Now I can change the chart version for one cluster in Git and let Argo CD deploy it. Once we’ve tried it out, we can make the same change in production. The team next door can pick up that version whenever it suits them. My colleagues and I have already completed the migration in several projects.</p>
 
+        </section>
+        </div>
         <h2>Why I Like SRE</h2>
         <p>Because it is a broad engineering area that combines different types of work: postmortems, observability, writing code, helping users and product teams, managing infrastructure, architecture planning, capacity planning, automation, and process improvement.</p>
         <p>I like that in this role you need to understand technical details and also think about the system as a whole: how it is deployed, how it is monitored, how it fails, how it recovers, who responds to incidents, what risks exist, and what can be improved so that next time the problem is detected faster or does not happen again.</p>

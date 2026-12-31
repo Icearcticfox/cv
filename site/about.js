@@ -1,64 +1,100 @@
-import translations from './about.ru.json';
-import { initLanguage } from './layout.js';
-
-const items = [...document.querySelectorAll('main [data-k], main [data-ru]')].map((node) => ({
-  node,
-  en: node.innerHTML,
-  ru: node.dataset.ru ?? translations[node.dataset.k],
-}));
-
-initLanguage((lang) => {
-  for (const item of items) item.node.innerHTML = item[lang];
-  document.title = lang === 'ru' ? 'Обо мне' : 'About me';
-});
-
-const chapters = document.querySelector('#stages');
-const years = document.querySelector('#years');
+const timeline = document.querySelector('.timeline');
+const track = timeline.querySelector('.track');
+const dates = document.querySelector('#dates');
 const order = document.querySelector('#order');
-const ru = document.documentElement.lang === 'ru';
-const mobile = matchMedia('(max-width:960px), (max-height:300px)');
-const links = [...years.children];
-const articles = [...chapters.children];
-let descending = false;
-if (ru) years.parentElement.setAttribute('aria-label', 'Этапы карьеры');
-for (const [i, link] of links.entries()) {
-  const title = articles[i].querySelector('h2').textContent;
-  link.title = title;
-  link.setAttribute('aria-label', link.textContent + ' — ' + title);
-}
-function highlight() {
-  const threshold = mobile.matches ? 72 : 36;
-  const index = Math.max(
-    0,
-    articles.findLastIndex((node) => node.getBoundingClientRect().top <= threshold),
+const stages = document.querySelector('#stages');
+const groups = [...stages.children].map((section) => {
+  const link = document.createElement('a');
+  link.href = '#' + section.id;
+  link.textContent = section.dataset.year;
+  link.title = section.querySelector('h2,h3').textContent;
+  link.setAttribute('aria-label', link.textContent + ' — ' + link.title);
+  return { section, link };
+});
+const last = groups.length - 1;
+let reverse = false;
+
+function positions() {
+  const offset = parseFloat(
+    getComputedStyle(groups[0].section).scrollMarginTop,
   );
-  for (const [i, link] of links.entries()) {
-    if (i === index) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
+  const end = document.documentElement.scrollHeight - innerHeight;
+  return groups.map(({ section }) =>
+    Math.min(end, section.getBoundingClientRect().top + scrollY - offset),
+  );
 }
-function setOrder(reverse) {
-  if (descending !== reverse) {
-    chapters.append(...articles.reverse());
-    years.append(...links.reverse());
-  }
-  descending = reverse;
-  const label = descending ? (ru ? 'Сначала старые' : 'Oldest first') : ru ? 'Сначала новые' : 'Newest first';
-  order.title = label;
-  order.setAttribute('aria-label', label);
-  order.textContent = descending ? '↓' : '↑';
-  highlight();
+function update() {
+  const points = positions();
+  const current = Math.max(
+    0,
+    points.findLastIndex((y) => y <= scrollY + 2),
+  );
+  groups.forEach(({ link }, i) => {
+    if (i === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  const fraction =
+    current === last
+      ? 0
+      : Math.max(
+          0,
+          (scrollY - points[current]) / (points[current + 1] - points[current]),
+        );
+  const percent = (100 * (current + fraction)) / last;
+  track.style.setProperty('--progress', percent + '%');
+  track.setAttribute('aria-valuenow', Math.round(percent));
+  track.setAttribute('aria-valuetext', groups[current].link.textContent);
+}
+function sort(descending) {
+  reverse = descending;
+  groups.sort(
+    (a, b) =>
+      (reverse ? -1 : 1) *
+      (Number(a.link.textContent) - Number(b.link.textContent)),
+  );
+  stages.append(...groups.map((g) => g.section));
+  dates.append(...groups.map((g) => g.link));
+  order.title = reverse ? 'Oldest first' : 'Newest first';
+  order.setAttribute('aria-label', order.title);
+  order.textContent = reverse ? '↓' : '↑';
+  update();
 }
 order.onclick = () => {
   const url = new URL(location.href);
-  if (descending) url.searchParams.delete('order');
+  if (reverse) url.searchParams.delete('order');
   else url.searchParams.set('order', 'desc');
   url.hash = '';
   history.replaceState(null, '', url);
-  setOrder(!descending);
+  sort(!reverse);
   window.scrollTo(0, 0);
 };
-setOrder(new URLSearchParams(location.search).get('order') === 'desc');
-window.addEventListener('scroll', highlight, { passive: true });
-window.addEventListener('resize', highlight);
-document.fonts.ready.then(highlight);
+function scrub(event) {
+  const box = track.getBoundingClientRect();
+  const value = Math.min(
+    last,
+    Math.max(0, (last * (event.clientY - box.top)) / box.height),
+  );
+  const i = Math.min(last - 1, Math.floor(value));
+  const points = positions();
+  window.scrollTo(0, points[i] + (points[i + 1] - points[i]) * (value - i));
+}
+track.onpointerdown = (event) => {
+  if (event.button !== 0) return;
+  track.setPointerCapture(event.pointerId);
+  scrub(event);
+};
+track.onpointermove = (event) => {
+  if (track.hasPointerCapture(event.pointerId)) scrub(event);
+};
+track.onkeydown = (event) => {
+  const i = groups.findIndex((g) => g.link.hasAttribute('aria-current'));
+  const keys = { Home: 0, End: last, ArrowUp: i - 1, ArrowDown: i + 1 };
+  if (!Object.hasOwn(keys, event.key)) return;
+  event.preventDefault();
+  groups[Math.max(0, Math.min(last, keys[event.key]))].section.scrollIntoView();
+};
+timeline.hidden = false;
+sort(new URL(location.href).searchParams.get('order') === 'desc');
+window.addEventListener('scroll', update, { passive: true });
+window.addEventListener('resize', update);
+document.fonts.ready.then(update);
