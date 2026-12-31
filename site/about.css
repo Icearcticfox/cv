@@ -39,3 +39,95 @@ code {
     font-size: 12pt;
   }
 }
+
+.timeline {
+  position: sticky;
+  top: 24px;
+  height: 0;
+  z-index: 1;
+}
+.timeline nav {
+  position: absolute;
+  right: calc(100% + 28px);
+  display: block;
+  text-align: center;
+}
+.timeline button,
+.timeline a {
+  display: block;
+  font:
+    normal 1rem/2.5 'CMU Serif',
+    serif;
+  color: #646464;
+  width: 54px;
+  font-variant-numeric: tabular-nums;
+}
+.timeline button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font: 1.15rem/36px system-ui;
+}
+#years {
+  border-left: 1px solid #ddd;
+}
+#years a {
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  text-decoration: none;
+}
+#years a[aria-current] {
+  color: black;
+  font-weight: bold;
+  border-color: black;
+}
+.timeline button:hover,
+#years a:hover {
+  color: #1175e2;
+}
+article,
+.subject,
+#why-sre {
+  scroll-margin-top: 18px;
+}
+@media (max-width: 960px), (max-height: 300px) {
+  .timeline {
+    height: auto;
+    top: 0;
+    background: white;
+    margin: -10px 0 12px;
+  }
+  .timeline nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    max-width: 360px;
+  }
+  #years {
+    display: flex;
+    flex: 1;
+    border: 0;
+  }
+  .timeline button {
+    order: 1;
+    width: 36px;
+  }
+  #years a {
+    width: 20%;
+    margin: 0;
+    border-left: none;
+    border-bottom: 1px solid transparent;
+  }
+  article,
+  .subject,
+  #why-sre {
+    scroll-margin-top: 54px;
+  }
+}
+@media print {
+  .timeline {
+    display: none;
+  }
+}

@@ -222,14 +222,9 @@ const html = `<!doctype html>
     <div class="layout">
       <header>
         <nav aria-label="Main">
-          <a id="about-link" href="./?lang=en">About me</a>
+          <a id="about-link" href="./">About me</a>
           <span class="nav-sep" aria-hidden="true">|</span>
-          <a id="resume-link" href="./resume.html?lang=en" aria-current="page" class="active">Resume</a>
-          <span id="languages" role="group" aria-label="Language">
-            <a href="?lang=en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a>
-            <span aria-hidden="true">/</span>
-            <a href="?lang=ru" lang="ru" data-lang="ru" aria-label="Русский">RU</a>
-          </span>
+          <a id="resume-link" href="./resume.html" aria-current="page" class="active">Resume</a>
         </nav>
       </header>
       <hr />

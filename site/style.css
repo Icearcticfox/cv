@@ -93,35 +93,12 @@ hr {
   margin: 8px 0 24px;
 }
 
-/* Language switch */
-#languages {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  color: #a4acb5;
-  font-size: 0.8rem;
-}
-#languages a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  min-width: 38px;
-  font-size: 0.825rem;
-  font-weight: 500;
-  color: #576574;
-}
-#languages a[aria-current] {
-  color: #155eb8;
-  font-weight: 700;
-}
-
 @media (max-width: 760px) {
   .layout {
     padding-inline: 18px;
   }
   header {
-    padding-block: 6px 0;
+    padding-block: 12px 0;
   }
   nav {
     gap: 9px;
