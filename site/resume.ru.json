@@ -77,6 +77,6 @@
     "Practices": "Практики"
   },
   "values": {
-    "Practices": "Управление инцидентами, on-call, RCA, постмортемы, IaC, SLI/SLO (Sloth), Opsgenie, JSM"
+    "Practices": "Управление инцидентами, on-call, RCA, постмортемы, IaC, SLI/SLO, Opsgenie, JSM"
   }
 }
