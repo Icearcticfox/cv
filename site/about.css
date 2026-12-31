@@ -1,3 +1,7 @@
+main h2 {
+  border-bottom-color: transparent;
+}
+
 main code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
