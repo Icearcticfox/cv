@@ -11,12 +11,6 @@ main {
 p {
   margin: 0 0 12px;
 }
-h1 {
-  font-size: 26pt;
-  text-align: center;
-  line-height: 1.2;
-  margin: 0 0 14px;
-}
 h2 {
   font-size: 15pt;
   font-variant: small-caps;
@@ -43,8 +37,5 @@ code {
 @media (max-width: 760px) {
   main {
     font-size: 12pt;
-  }
-  h1 {
-    font-size: 1.9rem;
   }
 }

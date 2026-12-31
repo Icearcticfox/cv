@@ -9,6 +9,5 @@ const items = [...document.querySelectorAll('main [data-k], main [data-ru]')].ma
 
 initLanguage((lang) => {
   for (const item of items) item.node.innerHTML = item[lang];
-  document.title =
-    document.querySelector('h1').textContent + ' — ' + (lang === 'ru' ? 'Обо мне' : 'About me');
+  document.title = lang === 'ru' ? 'Обо мне' : 'About me';
 });
