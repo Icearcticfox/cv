@@ -43,10 +43,10 @@
 \renewcommand{\footrulewidth}{0pt}
 
 % Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.62in}
+\addtolength{\oddsidemargin}{-0.63in}
+\addtolength{\evensidemargin}{-0.63in}
+\addtolength{\textwidth}{1.26in}
+\addtolength{\topmargin}{-.72in}
 \addtolength{\textheight}{1.55in}
 
 \urlstyle{same}
@@ -66,7 +66,7 @@
 %-------------------------
 % Custom commands
 \newcommand{\resumeItem}[1]{
-  \item\small{
+  \item\linespread{0.92}\small{
     {#1 \vspace{-2pt}}
   }
 }
@@ -99,14 +99,14 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=3pt,parsep=0pt,topsep=4.5pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.35em,itemsep=2.7pt,parsep=0pt,topsep=3.5pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\linespread{0.97}
+\linespread{0.93}
 \begin{document}
 
 %----------HEADING----------
@@ -123,32 +123,33 @@
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {SRE Engineer --- Observability Platform}{Aug 2023 -- Present}
+      {SRE Engineer -- Observability Platform}{Aug 2023 -- Present}
       {Criteo}{Limassol, Cyprus}
       \resumeItemListStart
-        \resumeItem{As part of the observability team, led the migration and consolidation of infrastructure during the merger of two companies. Migrated over 50 projects from Zabbix to Prometheus and Alertmanager, unifying the codebase and monitoring tools for more than 50 teams. The shared alerting system handled 600 alerts per hour.}
-        \resumeItem{Lead the rollout of a shared observability platform for 10+ projects. Designed the architecture, presented the Argo CD migration plan and built a Helm chart for Prometheus, Alertmanager and Pushgateway. With fellow SREs, migrated the first projects using Vector, VictoriaLogs and one Argo CD instance per project.}
-        \resumeItem{Designed and implemented a Python CLI to consolidate over 30 cron jobs and integrate them with GitLab, Vault and Kubernetes. Manage GKE clusters on Google Cloud and support GitLab and JFrog Artifactory on AWS.}
-        \resumeItem{Developed an SLO framework using Sloth and a Kubernetes operator written in Go to generate rules for vmalert. Our team operates more than 1,500 Prometheus instances and a VictoriaMetrics cluster. I maintain Grafana and build tools to automate its configuration and upgrades.}
-        \resumeItem{Tuned rsyslog queues and IRQ affinity on bare-metal servers, reducing log loss across data centers by about 30\%. Used JMX Exporter metrics to help cut CPU and RAM allocations by 50\% on selected Java backends.}
+        \resumeItem{Led the development and rollout of a shared observability platform across 10 projects. Designed the architecture, prepared and presented the migration plan, and developed two shared Helm charts: one for monitoring based on Prometheus and VictoriaMetrics, and another for centralized logging using Vector and VictoriaLogs. Together with my colleagues, migrated the projects to a unified Argo CD deployment model with a dedicated common Kubernetes cluster in each project.}
+        \resumeItem{As part of the observability team, led the consolidation of monitoring infrastructure during the merger of two companies. Migrated more than 50 projects from Zabbix to Prometheus and Alertmanager, unifying the codebase, monitoring tools and alerting infrastructure. The consolidated system handled approximately 600 alerts per hour.}
+        \resumeItem{Maintain and develop the observability infrastructure comprising more than 1,500 Prometheus instances, a VictoriaMetrics cluster and Grafana. Develop internal tools to automate Grafana configuration, maintenance and upgrades.}
+        \resumeItem{Developed an SLO framework based on Sloth and a custom Kubernetes operator written in Go to automate the generation of recording and alerting rules for vmalert. Consolidated more than 30 automation tasks into a single Python CLI integrated with GitLab, Vault and Kubernetes.}
+        \resumeItem{Manage Kubernetes clusters in Google Cloud and support infrastructure across Google Cloud and AWS using Terraform. Maintain GitLab and JFrog Artifactory in AWS and support multi-cloud monitoring infrastructure.}
+        \resumeItem{Optimized rsyslog queues and IRQ affinity on bare-metal servers across multiple data centers, reducing log loss by approximately 30\%. Analyzed JVM metrics using JMX Exporter and reduced CPU and memory allocations by 50\% for selected Java services.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {SRE Engineer --- TCRM Platform}{Jul 2021 -- Aug 2023}
+      {SRE Engineer -- TCRM Platform}{Jul 2021 -- Aug 2023}
       {Tinkoff}{Moscow}
       \resumeItemListStart
-        \resumeItem{Migrated 30+ TCRM Java services to Kubernetes, preserving active sessions during canary releases. Helped move 15+ T-Messenger Python services to Kubernetes and GCE using blue-green deployments.}
+        \resumeItem{Migrated more than 30 TCRM Java services to Kubernetes, preserving active sessions during canary releases. Helped move more than 15 T-Messenger Python services to Kubernetes and GCE using blue-green deployments.}
         \resumeItem{Defined SLAs and reconfigured monitoring for 99.9\% and 99.95\% availability targets. Migrated logging from ELK to Sage and introduced SLIs, SLOs, error budgets and postmortems for user-facing incidents.}
         \resumeItem{Built and deployed a service to manage routing and load balancing via the control plane for Envoy API gateways handling hundreds of thousands of RPS. Maintained Java SDKs for logging, metrics and profiling.}
-        \resumeItem{Operated an Apache Cassandra cache (primary and backup clusters of about 12 TB each) that served account and transaction data to TCRM, the website and mobile app via a shared API, reducing load on Prime.}
+        \resumeItem{Maintained a Cassandra-based caching platform with primary and backup clusters of approximately 12 TB each. The platform provided account and transaction data to TCRM, the bank's website and mobile application through a shared API, reducing the load on Prime, the bank's core processing system.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {DevOps Engineer --- TCRM Platform}{Jul 2019 -- Jun 2021}
+      {DevOps Engineer -- TCRM Platform}{Jul 2019 -- Jun 2021}
       {Tinkoff}{Moscow}
       \resumeItemListStart
         \resumeItem{Participated in the migration from TeamCity and Bitbucket to GitLab. Helped scale TCRM as traffic grew more than tenfold. Prepared the migration plan from Rancher to Kubernetes.}
-        \resumeItem{Consolidated the team's deployment scripts into a single CLI. Built a central configuration service for over 30 applications and automated OpenStack test environments with Terraform and Ansible.}
+        \resumeItem{Consolidated the team's deployment scripts into a single CLI. Built a central configuration service for more than 30 applications and automated OpenStack test environments with Terraform and Ansible.}
         \resumeItem{Designed and implemented a Python tool for canary releases with gradual traffic shifts, real-time error monitoring and automatic rollback on alerts. This reduced release-related incidents by 90\%.}
       \resumeItemListEnd
 
@@ -156,7 +157,7 @@
       {Technical Support Team Lead}{May 2017 -- Jul 2019}
       {Tinkoff}{Moscow}
       \resumeItemListStart
-        \resumeItem{Led a 24/7 incident response team supporting the bank's website, mobile apps and payments. Grew the team from 5 to 30 and created playbooks and a two-week training program for 20+ new hires.}
+        \resumeItem{Led a 24/7 incident response team supporting the bank's website, mobile apps and payments. Grew the team from 5 to 30 and created playbooks and a two-week training program for more than 20 new hires.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -172,7 +173,7 @@
 %-----------CORE SKILLS-----------
 \section{Core Skills}
  \begingroup
- \linespread{0.965}\selectfont
+ \linespread{0.92}\selectfont
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
      \textbf{Languages}{: Python, Java, Go, Bash} \\
