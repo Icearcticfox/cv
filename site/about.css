@@ -1,133 +1,132 @@
-main {
-  font:
-    13pt/1.5 'CMU Serif',
-    'Times New Roman',
-    Times,
-    serif;
-  color: #000;
-  margin-bottom: 48px;
-  overflow-wrap: anywhere;
-}
-p {
-  margin: 0 0 12px;
-}
-h2 {
-  font-size: 15pt;
-  font-variant: small-caps;
-  font-weight: 400;
-  line-height: 1.3;
-  margin: 24px 0 7px;
-  border-bottom: 1px solid;
-}
-h3 {
-  font-size: 13pt;
-  margin: 18px 0 5px;
-}
-.chapter-info {
-  font-size: 11.5pt;
-  font-style: italic;
-  margin-bottom: 8px;
-}
-main a {
-  text-underline-offset: 2px;
-}
-code {
-  font-size: 0.9em;
-}
-@media (max-width: 760px) {
-  main {
-    font-size: 12pt;
-  }
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-.timeline {
-  position: sticky;
-  top: 24px;
-  height: 0;
-  z-index: 1;
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/cmu-serif-500-roman.woff2') format('woff2');
 }
-.timeline nav {
-  position: absolute;
-  right: calc(100% + 28px);
-  display: block;
-  text-align: center;
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/cmu-serif-500-italic.woff2') format('woff2');
 }
-.timeline button,
-.timeline a {
-  display: block;
-  font:
-    normal 1rem/2.5 'CMU Serif',
-    serif;
-  color: #646464;
-  width: 54px;
-  font-variant-numeric: tabular-nums;
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('/fonts/cmu-serif-700-roman.woff2') format('woff2');
 }
-.timeline button {
-  cursor: pointer;
-  border: none;
-  background: none;
-  padding: 0;
-  font: 1.15rem/36px system-ui;
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+  src: url('/fonts/cmu-serif-700-italic.woff2') format('woff2');
 }
-#years {
-  border-left: 1px solid #ddd;
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #212529;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
 }
-#years a {
-  margin-left: -1px;
-  border-left: 1px solid transparent;
+
+.layout {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+/* Header */
+header {
+  padding: 16px 0 8px;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+nav a {
+  font-size: 0.95rem;
+  color: #1175e2;
   text-decoration: none;
 }
-#years a[aria-current] {
-  color: black;
-  font-weight: bold;
-  border-color: black;
+
+nav a:hover {
+  text-decoration: underline;
 }
-.timeline button:hover,
-#years a:hover {
-  color: #1175e2;
+
+nav a.active {
+  color: #212529;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-article,
-.subject,
-#why-sre {
-  scroll-margin-top: 18px;
+
+.nav-sep {
+  color: #aaa;
+  font-size: 0.95rem;
 }
-@media (max-width: 960px), (max-height: 300px) {
-  .timeline {
-    height: auto;
-    top: 0;
-    background: white;
-    margin: -10px 0 12px;
-  }
-  .timeline nav {
-    position: static;
-    display: flex;
-    align-items: center;
-    gap: 0;
-    max-width: 360px;
-  }
-  #years {
-    display: flex;
-    flex: 1;
-    border: 0;
-  }
-  .timeline button {
-    order: 1;
-    width: 36px;
-  }
-  #years a {
-    width: 20%;
-    margin: 0;
-    border-left: none;
-    border-bottom: 1px solid transparent;
-  }
-  article,
-  .subject,
-  #why-sre {
-    scroll-margin-top: 54px;
-  }
+
+/* Divider */
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 8px 0 24px;
 }
-@media print {
-  .timeline {
-    display: none;
-  }
+
+/* About content */
+main {
+  font-family: "CMU Serif", "Times New Roman", Times, serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #1a1a1a;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+main h2 {
+  font-family: "CMU Serif", "Times New Roman", Times, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 32px 0 8px;
+  color: #111;
+}
+
+main h3 {
+  font-family: "CMU Serif", "Times New Roman", Times, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 20px 0 6px;
+  color: #333;
+}
+
+main code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: #f4f4f4;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #1a1a1a;
+}
+
+/* Wider layout for prose pages — resume is unaffected */
+.layout-prose {
+  max-width: 42rem;
 }
