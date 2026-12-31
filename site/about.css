@@ -61,13 +61,20 @@ main code {
   border: none;
   background: none;
   padding: 0;
-  font: 1.1rem/36px system-ui;
+  font: 0.8rem/36px system-ui, sans-serif;
+  color: #1169be;
+  width: 90px;
+  margin-inline: -15px;
+  white-space: nowrap;
 }
 .timeline a[aria-current] {
   font-weight: bold;
   color: #111;
 }
-.timeline button:hover,
+.timeline button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .timeline a:hover {
   color: #1175e2;
 }
@@ -123,7 +130,9 @@ main code {
   }
   .timeline button {
     order: 1;
-    width: 34px;
+    width: 82px;
+    margin-inline: 5px 0;
+    text-align: right;
   }
   .years {
     flex: 1;
