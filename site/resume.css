@@ -123,12 +123,11 @@
   }
 }
 
-/* Education: keep the dates under the location as the degree wraps. */
+.study-field {
+  margin-top: 0.25rem;
+}
 @media (min-width: 541px) {
-  .entry:not(:has(ul)) .entry-row {
+  .entry:has(.study-field) .entry-row {
     flex-wrap: nowrap;
-  }
-  .entry:not(:has(ul)) .entry-sub > :first-child {
-    text-wrap: balance;
   }
 }

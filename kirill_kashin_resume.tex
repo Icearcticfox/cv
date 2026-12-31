@@ -57,7 +57,7 @@
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
+  \vspace{-6pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 % Ensure that generate pdf is machine readable/ATS parsable
@@ -79,6 +79,8 @@
     \end{tabular*}\vspace{-7pt}
 }
 
+\newcommand{\resumeField}[1]{\par\vspace{2pt}{\small #1\par}\vspace{-7pt}}
+
 \newcommand{\resumeSubSubheading}[2]{
     \item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
@@ -99,7 +101,7 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.35em,itemsep=2.7pt,parsep=0pt,topsep=3.5pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.35em,itemsep=2.7pt,parsep=0pt,topsep=3pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
@@ -167,7 +169,8 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {National Research Nuclear University}{Moscow}
-      {Bachelor's degree in Computer and Information Systems Security / Information Assurance}{Aug 2011 -- Jul 2015}
+      {Bachelor's degree}{Aug 2011 -- Jul 2015}
+      \resumeField{Computer and Information Systems Security / Information Assurance}
   \resumeSubHeadingListEnd
 
 %-----------CORE SKILLS-----------

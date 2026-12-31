@@ -135,7 +135,8 @@ function parseEntries(body) {
       }
     }
 
-    entries.push({ title, date, company, location, bullets });
+    const field = after.match(/^\s*\\resumeField\{([^}]+)\}/)?.[1];
+    entries.push({ title, date, company, location, bullets, field });
   }
 
   return entries;
@@ -168,7 +169,7 @@ function renderEntry(e) {
         <em>${e.company}</em>
         <em>${e.location}</em>
       </div>
-      ${bullets}
+      ${e.field ? `<div class="study-field">${e.field}</div>` : bullets}
     </div>`;
 }
 
