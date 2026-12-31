@@ -9,60 +9,37 @@
       name="description"
       content="Kirill Kashin — SRE Engineer based in Limassol, Cyprus, working on observability, SLOs, incident management, automation, and production reliability."
     />
-    <!-- shared:head -->
-    <script>
-      try {
-        if (localStorage.getItem('kk-story-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
-      } catch {}
-    </script>
     <link rel="preload" href="/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cmu-serif-700-roman.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
-    <!-- /shared:head -->
     <link rel="stylesheet" href="./about.css" />
     <script type="module" src="./about.js"></script>
   </head>
   <body>
-<a class="skip" href="#story">Skip to story</a>
-<!-- shared:header -->
-<header><div class="top bound">
-<a href="#start" class="signature" aria-label="Kirill Kashin, back to top">Kirill Kashin</a>
-<nav aria-label="Main"><a id="about-link" aria-current="page" href="#start">About me</a>
-<a id="resume-link" href="./resume.html" class="resume-link">Resume</a>
-<div id="languages" role="group" aria-label="Language"><button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" lang="ru" data-lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
-<button id="theme" aria-label="Use dark theme" title="Use dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6.2 6.2M17.8 17.8L20 20M4 20L6.2 17.8M17.8 6.2L20 4"/></g></svg></button></nav>
-</div></header>
-<!-- /shared:header -->
-<div id="start"></div>
-<div class="page bound">
-<aside aria-label="Career timeline">
-<div class="control">
-<button id="order" type="button" aria-label="Reading order, newest first. Show oldest first" title="Switch to oldest first">
-<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4H16M2 9H12M2 14H8"/></svg>
-<span>Newest first</span></button>
-</div>
-<div class="dates">
-<div class="track" title="Drag to move through the story" role="slider" tabindex="0" aria-label="Position in career story" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-orientation="vertical">
-<div class="ticks"></div><span class="grip"></span>
-</div>
-<nav id="chapters" aria-label="Go to a career stage"><a class="stage-link" href="#techops" title="Criteo · Jul 2026 — Present"><span class="year">2026</span><span class="job"><span class="co">Criteo · </span>TechOps</span></a><a class="stage-link" href="#observability" title="Criteo · Aug 2023 — Jun 2026"><span class="year">2023</span><span class="job"><span class="co">Criteo · </span>Observability</span></a><a class="stage-link" href="#sre" title="Tinkoff · Jul 2021 — Aug 2023"><span class="year">2021</span><span class="job"><span class="co">Tinkoff · </span>SRE</span></a><a class="stage-link" href="#devops" title="Tinkoff · Jul 2019 — Jun 2021"><span class="year">2019</span><span class="job"><span class="co">Tinkoff · </span>DevOps</span></a><a class="stage-link" href="#support" title="Tinkoff · May 2017 — Jul 2019"><span class="year">2017</span><span class="job"><span class="co">Tinkoff · </span>Technical Support</span></a></nav>
-</div>
+    <div class="layout">
+      <header>
+        <nav aria-label="Main">
+          <a id="about-link" aria-current="page" class="active" href="./?lang=en">About me</a>
+          <span class="nav-sep" aria-hidden="true">|</span>
+          <a id="resume-link" href="./resume.html?lang=en">Resume</a>
+          <span id="languages" role="group" aria-label="Language">
+            <a href="?lang=en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="?lang=ru" lang="ru" data-lang="ru" aria-label="Русский">RU</a>
+          </span>
+        </nav>
+      </header>
+      <hr />
+    </div>
 
-<div class="aside-foot"><a href="#why-sre">Why I like SRE</a></div>
-</aside>
-<main id="story" tabindex="-1">
-<section class="hero">
-<h1>About me</h1>
-<div class="meta">
-  <span id="city">Limassol, Cyprus</span><i aria-hidden="true">·</i>
-  <span id="duration">24 min read</span>
-</div>
-</section>
+    <main class="layout">
+      <h1 data-ru="Кирилл Кашин">Kirill Kashin</h1>
 <section class="intro"><p data-k="0">I am an SRE Engineer with a background in technical support, DevOps, Kubernetes, CI/CD, production platforms, and observability. My engineering path started with customer incidents, alerts, and technical problem analysis, then moved into DevOps and later into a more complete SRE practice with SLOs, postmortems, on-call, and service ownership. I have always been interested in the area where technical problems directly affect users or business processes, so most of my experience is connected with incident management, monitoring, automation, infrastructure, and improving production processes.</p>
 </section>
 <div id="stages">
-<article id="techops" tabindex="-1" data-year="2026" data-company="Criteo" data-name="TechOps" aria-labelledby="h-techops"><div class="chapter-info">Jul 2026 — Present</div>
+<article id="techops" tabindex="-1">
 <h2 data-k="1" id="h-techops">Criteo TechOps</h2>
+<div class="chapter-info" data-ru="Июль 2026 — настоящее время">Jul 2026 — Present</div>
 <p data-k="2">In July 2026, after almost three years on the Observability team at Criteo, I joined TechOps. I’d spent the previous few months handing over part of our monitoring infrastructure to my colleagues in TechOps. So in the end I got to take part in the handover from both sides.</p>
 <p data-k="3">I already knew most of the teams I’d be working with. Over the years we’d moved away from Zabbix together, set up monitoring in Kubernetes and occasionally tried to work out where the metrics had gone this time. In many cases, though, I knew just enough about the applications themselves to be able to monitor them.</p>
 <section class="subject" id="shared-monitoring" tabindex="-1">
@@ -77,8 +54,9 @@
 <p data-k="133">So if I want to try a new version of Prometheus, I change the chart version for my dev cluster in Git. Once we’re happy with it, we can do the same in production. The team next door can pick up that version whenever it suits them or skip it altogether. My colleagues and I have already finished the move in some of the projects.</p>
 </section>
 </article>
-<article id="observability" tabindex="-1" data-year="2023" data-company="Criteo" data-name="Observability" aria-labelledby="h-observability"><div class="chapter-info"><span>Criteo</span><b>·</b>Aug 2023 — Jun 2026</div>
+<article id="observability" tabindex="-1">
 <h2 data-k="18" id="h-observability">Criteo, Observability, and Zabbix Migration</h2>
+<div class="chapter-info" data-ru="Август 2023 — июнь 2026">Aug 2023 — Jun 2026</div>
 <p data-k="19">In August 2023, I joined the Observability team at Criteo. I worked on monitoring, alerting, SLOs, Grafana, Prometheus, VictoriaMetrics, logging and infrastructure automation.</p>
 <p data-k="20">One of the major projects was migrating teams from the legacy alerting stack, including Zabbix. As part of the merger and infrastructure consolidation, we had to help many teams move to a new monitoring and alerting approach, and unify tools, configurations, and processes.</p>
 <p data-k="21">I also worked on consolidating many cron jobs into a single CLI application. The goal was not just to “rewrite scripts”, but to standardize the codebase, configuration management, secret handling, and integration with Vault and Kubernetes. For secrets, we used Vault and vault-secrets-webhook.</p>
@@ -91,8 +69,9 @@
 <p data-k="35">The solution included comparing problematic nodes with healthy ones, checking IRQ distribution, analyzing rsyslog behavior, tuning imptcp and queue dequeue parameters, reducing queue parallelism, and rebalancing interrupts. For me, this is a good example of an SRE task where it is not enough to know one tool. You need to follow the whole path from symptoms on a dashboard down to the Linux system level.</p>
 </section>
 </article>
-<article id="sre" tabindex="-1" data-year="2021" data-company="Tinkoff" data-name="SRE" aria-labelledby="h-sre"><div class="chapter-info"><span>Tinkoff</span><b>·</b>Jul 2021 — Aug 2023</div>
+<article id="sre" tabindex="-1">
 <h2 data-k="36" id="h-sre">Kubernetes and the Move to SRE</h2>
+<div class="chapter-info" data-ru="Тинькофф, июль 2021 — август 2023">Tinkoff, Jul 2021 — Aug 2023</div>
 <section class="subject" id="first-experience-with-kubernetes-and-kustomize" tabindex="-1">
 <h3 data-k="38">First Experience with Kubernetes and Kustomize</h3>
 <p data-k="39">The migration from Rancher did not happen at once. It took time to fully understand the limits of Rancher v1, especially its overlay network, which did not handle the growing number of containers well. Kubernetes became the target direction, but a migration of this size took more than two years.</p>
@@ -152,8 +131,9 @@
 <p data-k="81">Kubernetes resource management was another important area. Because capacity was limited, we had to define requests and limits carefully. In general, the approach was to make requests equal to limits, so resources were guaranteed for services and behavior was more predictable.</p>
 </section>
 </article>
-<article id="devops" tabindex="-1" data-year="2019" data-company="Tinkoff" data-name="DevOps" aria-labelledby="h-devops"><div class="chapter-info"><span>Tinkoff</span><b>·</b>Jul 2019 — Jun 2021</div>
+<article id="devops" tabindex="-1">
 <h2 data-k="82" id="h-devops">Moving to DevOps</h2>
+<div class="chapter-info" data-ru="Тинькофф, июль 2019 — июнь 2021">Tinkoff, Jul 2019 — Jun 2021</div>
 <p data-k="83">The next stage was a DevOps team that supported the internal CRM platform called TCRM — Tinkoff Customer Relationship Management. This system was built to replace Siebel, the old CRM system where call center operators performed almost all actions for customers.</p>
 <p data-k="84">Through TCRM, operators could reissue or block a card, transfer money, open a product, update customer information, create a service request, and perform many other operations. The system was integrated with almost the whole ecosystem: banking products, insurance, investments, travel, tickets, credit history checks, debts, fines, and other services.</p>
 <p data-k="85">Because of this, TCRM stability was critical. If the system was unavailable, operators basically could not work.</p>
@@ -186,8 +166,9 @@
 <p data-k="107">After that, we rolled back the release together. I waited for his confirmation on the key actions because I did not have enough experience yet. It felt like everything was happening very fast, and there was never enough time. In reality, the incident lasted around 30–40 minutes. It was a good lesson: not because outages stopped being scary after that, but because I understood how this process feels from the inside and what I needed to do to act more confidently.</p>
 </section>
 </article>
-<article id="support" tabindex="-1" data-year="2017" data-company="Tinkoff" data-name="Technical Support" aria-labelledby="h-support"><div class="chapter-info"><span>Tinkoff</span><b>·</b>May 2017 — Jul 2019</div>
+<article id="support" tabindex="-1">
 <h2 data-k="108" id="h-support">Starting in Technical Support</h2>
+<div class="chapter-info" data-ru="Тинькофф, май 2017 — июль 2019">Tinkoff, May 2017 — Jul 2019</div>
 <p data-k="109">My path started in technical support at Tinkoff, where I worked with incident management, alerts, and technical problems affecting customers. This was not a first-line or second-line support team. Our work was closer to incident management and technical support for incidents that could affect a small number of users, hundreds of thousands of customers, or sometimes all users of a service.</p>
 <p data-k="110">At that time, the company was very focused on customer experience and public feedback. For example, if a complaint with a low rating appeared on a major banking review website, it automatically became a high-priority case. At the same time, the company was actively developing chat support inside the mobile app, which created a large number of new requests and increased the load on support teams.</p>
 <p data-k="111">To understand how first-line support really worked, we had a special training stage: we had to complete a basic training course for inbound support specialists. It was not a regular practice, more like a one-time part of the onboarding process. Also, we sometimes listened to real customer calls to understand what customers and operators actually faced, where delays appeared, and which explanations really helped.</p>
@@ -217,8 +198,6 @@
 <p data-k="129">I like that in this role you need to understand technical details and also think about the system as a whole: how it is deployed, how it is monitored, how it fails, how it recovers, who responds to incidents, what risks exist, and what can be improved so that next time the problem is detected faster or does not happen again.</p>
 <p data-k="130">For me, SRE is not only about “supporting production”. It is about making production systems more reliable, understandable, and manageable through code, processes, infrastructure, and engineering practices.</p>
 </section>
-<footer><a href="#start">Back to top</a><a href="./resume.html" class="resume-link">Resume</a></footer>
-</main></div>
-<div class="sr" id="status" role="status"></div>
-</body>
+    </main>
+  </body>
 </html>
