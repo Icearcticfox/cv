@@ -9,21 +9,30 @@
       name="description"
       content="Kirill Kashin — SRE Engineer based in Limassol, Cyprus, working on observability, SLOs, incident management, automation, and production reliability."
     />
-    <link rel="prefetch" href="/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="prefetch" href="/fonts/cmu-serif-700-roman.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="prefetch" href="/fonts/cmu-serif-500-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="prefetch" href="/fonts/cmu-serif-700-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- shared:head -->
+    <script>
+      try {
+        if (localStorage.getItem('kk-story-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+    <link rel="preload" href="/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cmu-serif-700-roman.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- /shared:head -->
     <link rel="stylesheet" href="./about.css" />
     <script type="module" src="./about.js"></script>
   </head>
   <body>
 <a class="skip" href="#story">Skip to story</a>
+<!-- shared:header -->
 <header><div class="top bound">
-<a href="#start" class="signature" aria-label="Kirill Kashin, back to top"><svg viewBox="0 0 42 32" width="38" height="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 17H10L14 10L19 27L25 4L30 21L33 17H41" stroke-width="2.3"/></svg>Kirill Kashin</a>
-<nav aria-label="Main"><a aria-current="page" href="#start">About me</a><a href="./resume.html" class="resume-link">Resume</a>
+<a href="#start" class="signature" aria-label="Kirill Kashin, back to top">Kirill Kashin</a>
+<nav aria-label="Main"><a id="about-link" aria-current="page" href="#start">About me</a>
+<a id="resume-link" href="./resume.html" class="resume-link">Resume</a>
 <div id="languages" role="group" aria-label="Language"><button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" lang="ru" data-lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
 <button id="theme" aria-label="Use dark theme" title="Use dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6.2 6.2M17.8 17.8L20 20M4 20L6.2 17.8M17.8 6.2L20 4"/></g></svg></button></nav>
 </div></header>
+<!-- /shared:header -->
 <div id="start"></div>
 <div class="page bound">
 <aside aria-label="Career timeline">
@@ -43,10 +52,11 @@
 </aside>
 <main id="story" tabindex="-1">
 <section class="hero">
-<div><h1>About me</h1>
-<div class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg><span id="city">Limassol, Cyprus</span></span><i>·</i>
-<span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M12 6V12L16 14"/></svg><span id="duration">24 min read</span></span></div></div>
-<span class="etching" aria-hidden="true"></span>
+<h1>About me</h1>
+<div class="meta">
+  <span id="city">Limassol, Cyprus</span><i aria-hidden="true">·</i>
+  <span id="duration">24 min read</span>
+</div>
 </section>
 <section class="intro"><p data-k="0">I am an SRE Engineer with a background in technical support, DevOps, Kubernetes, CI/CD, production platforms, and observability. My engineering path started with customer incidents, alerts, and technical problem analysis, then moved into DevOps and later into a more complete SRE practice with SLOs, postmortems, on-call, and service ownership. I have always been interested in the area where technical problems directly affect users or business processes, so most of my experience is connected with incident management, monitoring, automation, infrastructure, and improving production processes.</p>
 </section>

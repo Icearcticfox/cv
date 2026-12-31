@@ -1,3 +1,4 @@
+import { initHeader, syncHeader, language } from './layout.js';
 import translations from './about.ru.json';
 
 const $ = (q) => document.querySelector(q),
@@ -7,8 +8,7 @@ const root = document.documentElement,
   pages = $('#stages'),
   rail = $('.track'),
   aside = $('aside');
-const mode = $('#theme'),
-  order = $('#order'),
+const order = $('#order'),
   outro = $('.aside-foot a'),
   end = $('#why-sre');
 const nodes = all('[data-k]'),
@@ -18,22 +18,9 @@ menu.id = 'subchapters';
 menu.className = 'subs';
 const mobile = matchMedia('(max-width:720px)'),
   reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const load = (k) => {
-  try {
-    return localStorage.getItem('kk-story-' + k);
-  } catch {
-    return null;
-  }
-};
-const save = (k, v) => {
-  try {
-    localStorage.setItem('kk-story-' + k, v);
-  } catch {}
-};
 const params = new URLSearchParams(location.search);
-let ru = (params.get('lang') || load('language')) === 'ru',
-  asc = false,
-  dark = load('theme') === 'dark';
+let ru = language() === 'ru',
+  asc = false;
 let anchors = [],
   links = [],
   points = [],
@@ -81,18 +68,8 @@ const topics = {
 function label(h) {
   return topics[h.dataset.k]?.[ru ? 1 : 0] || h.textContent;
 }
-function pressed(el, yes) {
-  el.setAttribute('aria-pressed', String(yes));
-}
 function aria(el, val) {
   el.setAttribute('aria-label', val);
-}
-function setTheme() {
-  root.dataset.theme = dark ? 'dark' : 'light';
-  mode.title = dark
-    ? t('Use light theme', 'Включить светлую тему')
-    : t('Use dark theme', 'Включить тёмную тему');
-  aria(mode, mode.title);
 }
 function orderLabel() {
   const txt = asc ? t('Oldest first', 'Сначала старые') : t('Newest first', 'Сначала новые');
@@ -104,18 +81,8 @@ function orderLabel() {
   aria(order, txt + '. ' + order.title);
 }
 function translate() {
-  root.lang = ru ? 'ru' : 'en';
-  save('language', root.lang);
-  const title = t('About me', 'Обо мне'),
-    name = t('Kirill Kashin', 'Кирилл Кашин');
-  document.title = title + ' · ' + name;
-  $('.signature').lastChild.textContent = name;
-  aria($('.signature'), name + t(', back to top', ', в начало'));
-  $('.skip').textContent = t('Skip to story', 'К тексту');
-  $('h1').textContent = title;
-  $('.top nav a[aria-current]').textContent = title;
-  aria($('.top nav'), t('Main', 'Главное меню'));
-  aria($('#languages'), t('Language', 'Язык'));
+  syncHeader(ru ? 'ru' : 'en');
+  $('h1').textContent = t('About me', 'Обо мне');
   $('#city').textContent = t('Limassol, Cyprus', 'Лимасол, Кипр');
   for (const n of nodes) {
     const key = n.dataset.k;
@@ -124,17 +91,11 @@ function translate() {
   const wordCount = $('main').textContent.trim().split(/\s+/).length;
   const minutes = Math.round(wordCount / t(210, 185));
   $('#duration').textContent = t(minutes + ' min read', minutes + ' мин чтения');
-  for (const a of all('.resume-link')) {
-    a.textContent = t('Resume', 'Резюме');
-    a.href = './resume.html?lang=' + root.lang;
-  }
-  $('footer a[href="#start"]').textContent = t('Back to top', 'В начало');
   aria(aside, t('Career timeline', 'Этапы карьеры'));
   aria(nav, t('Chapters', 'Главы'));
   aria(rail, t('Position in career story', 'Положение в истории'));
   rail.title = t('Drag to move through the story', 'Перетащите бегунок для прокрутки');
   outro.textContent = t('Why I like SRE', 'Почему мне нравится SRE');
-  for (const b of all('[data-lang]')) pressed(b, (b.dataset.lang === 'ru') === ru);
   for (const a of all('.stage-link')) {
     const id = a.hash.substring(1),
       art = document.getElementById(id);
@@ -146,7 +107,6 @@ function translate() {
     art.querySelector('.chapter-info').innerHTML =
       (id === 'techops' ? '' : '<span>' + co + '</span><b>·</b>') + t(when, date);
   }
-  setTheme();
   orderLabel();
 }
 function identify() {
@@ -165,9 +125,6 @@ function switchLanguage(lang) {
   const bookmark = identify();
   closeMenu();
   ru = lang === 'ru';
-  const url = new URL(location.href);
-  url.searchParams.set('lang', lang);
-  history.replaceState(null, '', url);
   translate();
   if (bookmark) {
     const limit = Math.max(0, bookmark.n.getBoundingClientRect().height - 28);
@@ -338,10 +295,7 @@ document.addEventListener('keydown', (e) => {
     links[cur].focus({ preventScroll: true });
   }
 });
-for (const b of all('[data-lang]'))
-  b.onclick = () => {
-    if (b.dataset.lang !== root.lang) switchLanguage(b.dataset.lang);
-  };
+initHeader(switchLanguage);
 order.onclick = () => {
   closeMenu();
   menu.remove();
@@ -356,11 +310,6 @@ order.onclick = () => {
   scrollTo(0, 0);
   measure();
   $('#status').textContent = order.querySelector('span').textContent + '. ' + anchors[0].dataset.year;
-};
-mode.onclick = () => {
-  dark = !dark;
-  setTheme();
-  save('theme', root.dataset.theme);
 };
 function slide(e) {
   if (!drag) return;

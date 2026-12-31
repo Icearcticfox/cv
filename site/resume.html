@@ -3,119 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kirill Kashin — Resume</title>
+    <title>Resume · Kirill Kashin</title>
+    <link rel="canonical" href="https://kirillkashin.cv/resume.html" />
+    <script>
+      try {
+        if (localStorage.getItem('kk-story-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
     <link rel="preload" href="/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cmu-serif-700-roman.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./resume.css" />
+    <script type="module" src="./resume.js"></script>
   </head>
   <body>
-    <div class="layout">
-      <header>
-        <nav aria-label="Main">
-          <a id="about-link" href="./?lang=en">About me</a>
-          <span class="nav-sep" aria-hidden="true">|</span>
-          <a id="resume-link" href="./resume.html?lang=en" aria-current="page" class="active">Resume</a>
-          <span id="languages" role="group" aria-label="Language">
-            <a href="?lang=en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a>
-            <span aria-hidden="true">/</span>
-            <a href="?lang=ru" lang="ru" data-lang="ru" aria-label="Русский">RU</a>
-          </span>
-        </nav>
-      </header>
-      <hr />
-    </div>
-
-    <div class="resume" role="main">
-      <div class="resume-header">
-        <h1 data-ru="Кирилл Кашин">Kirill Kashin</h1>
-        <div class="resume-contacts">
-          <a href="mailto:kirillkashin@yahoo.com">kirillkashin@yahoo.com</a> <span class="sep">|</span> <a href="https://t.me/krilil">Telegram</a> <span class="sep">|</span> <a href="https://www.linkedin.com/in/kirillkashin">LinkedIn</a> <span class="sep">|</span> <a href="https://kirillkashin.cv/">kirillkashin.cv</a>
+    <a class="skip" href="#resume">Skip to content</a>
+    <header><div class="top bound">
+<a href="#start" class="signature" aria-label="Kirill Kashin, back to top">Kirill Kashin</a>
+<nav aria-label="Main"><a id="about-link" href="./">About me</a>
+<a id="resume-link" aria-current="page" href="#start" class="resume-link">Resume</a>
+<div id="languages" role="group" aria-label="Language"><button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" lang="ru" data-lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div>
+<button id="theme" aria-label="Use dark theme" title="Use dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6.2 6.2M17.8 17.8L20 20M4 20L6.2 17.8M17.8 6.2L20 4"/></g></svg></button></nav>
+</div></header>
+    <div id="start"></div>
+    <div class="page bound">
+      <aside>
+        <nav id="outline" aria-label="Resume sections">
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a></nav>
+        <template id="outline-translation">
+    <a href="#experience">Опыт работы</a>
+    <a href="#education">Образование</a>
+    <a href="#skills">Навыки</a></template>
+      </aside>
+      <main class="resume" id="resume" tabindex="-1">
+        <div class="hero">
+          <div class="title-row">
+            <h1><span class="screen-title">Resume</span><span class="print-title" data-ru="Кирилл Кашин">Kirill Kashin</span></h1>
+            <a class="pdf-link" href="./resume.pdf">Download PDF</a>
+          </div>
+          <div class="meta resume-contacts"><a href="mailto:kirillkashin@yahoo.com">kirillkashin@yahoo.com</a>
+<a href="https://t.me/krilil">Telegram</a>
+<a href="https://www.linkedin.com/in/kirillkashin">LinkedIn</a>
+<a href="https://kirillkashin.cv/">kirillkashin.cv</a></div>
         </div>
+        <div id="resume-sections">
+      <section id="experience" tabindex="-1">
+        <h2 class="sr">Experience</h2>
+        
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Criteo</span> <b aria-hidden="true">·</b> Limassol, Cyprus</div>
+        <div>Aug 2023 – Present</div>
       </div>
-
-      <div id="resume-sections">
-  <section>
-    <h2>Experience</h2>
-    
-    <div class="entry">
-      <div class="entry-row">
-        <strong>SRE Engineer — Observability Platform</strong>
-        <span>Aug 2023 – Present</span>
-      </div>
-      <div class="entry-row entry-sub">
-        <em>Criteo</em>
-        <em>Limassol, Cyprus</em>
-      </div>
+      <h3>SRE Engineer — Observability Platform</h3>
       <ul><li>As part of the observability team, led the migration and consolidation of infrastructure during the merger of two companies. Migrated over 50 projects from Zabbix to Prometheus and Alertmanager, unifying the codebase and monitoring tools for more than 50 teams. The shared alerting system handled 600 alerts per hour.</li>
 <li>Lead the rollout of a shared observability platform for 10+ projects. Designed the architecture, presented the Argo CD migration plan and built a Helm chart for Prometheus, Alertmanager and Pushgateway. With fellow SREs, migrated the first projects using Vector, VictoriaLogs and one Argo CD instance per project.</li>
 <li>Designed and implemented a Python CLI to consolidate over 30 cron jobs and integrate them with GitLab, Vault and Kubernetes. Manage GKE clusters on Google Cloud and support GitLab and JFrog Artifactory on AWS.</li>
 <li>Developed an SLO framework using Sloth and a Kubernetes operator written in Go to generate rules for vmalert. Our team operates more than 1,500 Prometheus instances and a VictoriaMetrics cluster. I maintain Grafana and build tools to automate its configuration and upgrades.</li>
 <li>Tuned rsyslog queues and IRQ affinity on bare-metal servers, reducing log loss across data centers by about 30%. Used JMX Exporter metrics to help cut CPU and RAM allocations by 50% on selected Java backends.</li></ul>
-    </div>
+    </article>
 
-    <div class="entry">
-      <div class="entry-row">
-        <strong>SRE Engineer — TCRM Platform</strong>
-        <span>Jul 2021 – Aug 2023</span>
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Tinkoff</span> <b aria-hidden="true">·</b> Moscow</div>
+        <div>Jul 2021 – Aug 2023</div>
       </div>
-      <div class="entry-row entry-sub">
-        <em>Tinkoff</em>
-        <em>Moscow</em>
-      </div>
+      <h3>SRE Engineer — TCRM Platform</h3>
       <ul><li>Migrated 30+ TCRM Java services to Kubernetes, preserving active sessions during canary releases. Helped move 15+ T-Messenger Python services to Kubernetes and GCE using blue-green deployments.</li>
 <li>Defined SLAs and reconfigured monitoring for 99.9% and 99.95% availability targets. Migrated logging from ELK to Sage and introduced SLIs, SLOs, error budgets and postmortems for user-facing incidents.</li>
 <li>Built and deployed a service to manage routing and load balancing via the control plane for Envoy API gateways handling hundreds of thousands of RPS. Maintained Java SDKs for logging, metrics and profiling.</li>
 <li>Operated an Apache Cassandra cache (primary and backup clusters of about 12 TB each) that served account and transaction data to TCRM, the website and mobile app via a shared API, reducing load on Prime.</li></ul>
-    </div>
+    </article>
 
-    <div class="entry">
-      <div class="entry-row">
-        <strong>DevOps Engineer — TCRM Platform</strong>
-        <span>Jul 2019 – Jun 2021</span>
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Tinkoff</span> <b aria-hidden="true">·</b> Moscow</div>
+        <div>Jul 2019 – Jun 2021</div>
       </div>
-      <div class="entry-row entry-sub">
-        <em>Tinkoff</em>
-        <em>Moscow</em>
-      </div>
+      <h3>DevOps Engineer — TCRM Platform</h3>
       <ul><li>Participated in the migration from TeamCity and Bitbucket to GitLab. Helped scale TCRM as traffic grew more than tenfold. Prepared the migration plan from Rancher to Kubernetes.</li>
 <li>Consolidated the team's deployment scripts into a single CLI. Built a central configuration service for over 30 applications and automated OpenStack test environments with Terraform and Ansible.</li>
 <li>Designed and implemented a Python tool for canary releases with gradual traffic shifts, real-time error monitoring and automatic rollback on alerts. This reduced release-related incidents by 90%.</li></ul>
-    </div>
+    </article>
 
-    <div class="entry">
-      <div class="entry-row">
-        <strong>Technical Support Team Lead</strong>
-        <span>May 2017 – Jul 2019</span>
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Tinkoff</span> <b aria-hidden="true">·</b> Moscow</div>
+        <div>May 2017 – Jul 2019</div>
       </div>
-      <div class="entry-row entry-sub">
-        <em>Tinkoff</em>
-        <em>Moscow</em>
-      </div>
+      <h3>Technical Support Team Lead</h3>
       <ul><li>Led a 24/7 incident response team supporting the bank's website, mobile apps and payments. Grew the team from 5 to 30 and created playbooks and a two-week training program for 20+ new hires.</li></ul>
-    </div>
-  </section>
+    </article>
+      </section>
 
-  <section>
-    <h2>Education</h2>
-    
-    <div class="entry">
-      <div class="entry-row">
-        <strong>National Research Nuclear University</strong>
-        <span>Moscow</span>
-      </div>
-      <div class="entry-row entry-sub">
-        <em>Bachelor's degree in Computer and Information Systems Security / Information Assurance</em>
-        <em>Aug 2011 – Jul 2015</em>
-      </div>
+    <section id="education" tabindex="-1">
+      <h2>Education</h2>
       
-    </div>
-  </section>
+        <div class="school">
+          <div class="chapter-info">Moscow <b aria-hidden="true">·</b> Aug 2011 – Jul 2015</div>
+          <h3>National Research Nuclear University</h3>
+          <p>Bachelor's degree in Computer and Information Systems Security / Information Assurance</p>
+        </div>
+    </section>
 
-  <section>
-    <h2>Core Skills</h2>
-    <div class="skills">
-      <p><strong>Languages:</strong> Python, Java, Go, Bash</p>
+      <section id="skills" tabindex="-1">
+        <h2>Core Skills</h2>
+        <div class="skills"><p><strong>Languages:</strong> Python, Java, Go, Bash</p>
 <p><strong>Monitoring:</strong> Prometheus, Alertmanager, VictoriaMetrics, Grafana, Loki, VictoriaLogs, Vector, OpenTelemetry, Tempo</p>
 <p><strong>CI/CD:</strong> GitLab CI/CD, Argo CD, Jenkins</p>
 <p><strong>Containers/Orchestration:</strong> Kubernetes (GKE), Docker, Helm, Kustomize</p>
@@ -123,91 +118,71 @@
 <p><strong>Databases/Messaging:</strong> PostgreSQL, Cassandra, Redis, Elasticsearch, Apache Kafka, RabbitMQ</p>
 <p><strong>Infrastructure:</strong> Linux, Terraform, Ansible, Puppet, Chef, Vault</p>
 <p><strong>Load Balancing/Networking:</strong> HAProxy, NGINX, Envoy, Istio</p>
-<p><strong>Practices:</strong> Incident management, on-call, RCA, postmortems, IaC, SLI/SLO (Sloth), Opsgenie, JSM</p>
-    </div>
-  </section></div>
-      <template id="resume-translation">
-  <section>
-    <h2>Опыт работы</h2>
-    
-    <div class="entry">
-      <div class="entry-row">
-        <strong>SRE Engineer — Observability Platform</strong>
-        <span>Август 2023 — настоящее время</span>
+<p><strong>Practices:</strong> Incident management, on-call, RCA, postmortems, IaC, SLI/SLO (Sloth), Opsgenie, JSM</p></div>
+      </section></div>
+        <template id="resume-translation">
+      <section id="experience" tabindex="-1">
+        <h2 class="sr">Опыт работы</h2>
+        
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Criteo</span> <b aria-hidden="true">·</b> Лимасол, Кипр</div>
+        <div>Август 2023 — настоящее время</div>
       </div>
-      <div class="entry-row entry-sub">
-        <em>Criteo</em>
-        <em>Лимасол, Кипр</em>
-      </div>
+      <h3>SRE Engineer — Observability Platform</h3>
       <ul><li>В команде Observability руководил объединением инфраструктуры при слиянии двух компаний. Перевёл более 50 проектов с Zabbix на Prometheus и Alertmanager. Более 50 команд перешли на общую кодовую базу и единую систему мониторинга и оповещений, которая обрабатывала 600 алертов в час.</li>
 <li>Руковожу внедрением единой платформы Observability для 10+ проектов. Спроектировал архитектуру, подготовил и представил командам план перехода на Argo CD. Разработал общий Helm-чарт для Prometheus, Alertmanager и Pushgateway. Вместе с коллегами перевёл на платформу первые проекты. Для сбора логов используем Vector, для хранения — VictoriaLogs. У каждого проекта свой инстанс Argo CD.</li>
 <li>Объединил более 30 cron-задач в одно CLI-приложение на Python и интегрировал его с GitLab, Vault и Kubernetes. Сопровождаю кластеры GKE в Google Cloud, а также GitLab и JFrog Artifactory в AWS.</li>
 <li>Разработал Kubernetes-оператор на Go, который с помощью Sloth генерирует правила для vmalert на основе SLO. Наша команда сопровождает более 1 500 инстансов Prometheus и кластер VictoriaMetrics. Поддерживаю Grafana и пишу инструменты для автоматизации её настройки и обновлений.</li>
 <li>Вместе с командой восстановил пропускную способность rsyslog в нескольких дата-центрах. Перенастроили очереди и распределение сетевых прерываний на физических серверах, сократив потери логов примерно на 30%. На части Java-бэкендов сократили выделенные CPU и RAM на 50%, опираясь на метрики JMX Exporter.</li></ul>
-    </div>
+    </article>
 
-    <div class="entry">
-      <div class="entry-row">
-        <strong>SRE Engineer — TCRM Platform</strong>
-        <span>Июль 2021 — август 2023</span>
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Тинькофф</span> <b aria-hidden="true">·</b> Москва</div>
+        <div>Июль 2021 — август 2023</div>
       </div>
-      <div class="entry-row entry-sub">
-        <em>Тинькофф</em>
-        <em>Москва</em>
-      </div>
+      <h3>SRE Engineer — TCRM Platform</h3>
       <ul><li>Перенёс более 30 Java-сервисов TCRM из Rancher в Kubernetes. Адаптировал канареечный деплой, чтобы сохранить активные сессии операторов. Участвовал в переносе более 15 Python-сервисов T-Messenger в Kubernetes и Google Compute Engine с использованием blue-green-деплоя.</li>
 <li>Определил SLA и настроил мониторинг доступности сервисов с целями 99,9% и 99,95%. Перевёл логирование с ELK на Sage. Вместе с командой внедрил SLI, SLO, бюджеты ошибок и постмортемы.</li>
 <li>Разработал и внедрил сервис управления балансировкой через control plane для API-шлюзов на Envoy с нагрузкой в сотни тысяч RPS. Поддерживал Java SDK для метрик, логов и профилирования.</li>
 <li>Сопровождал кэш на Apache Cassandra (основной и резервный кластеры примерно по 12 ТБ). TCRM, сайт и мобильный банк получали данные о счетах и транзакциях через общий API, снижая нагрузку на Prime.</li></ul>
-    </div>
+    </article>
 
-    <div class="entry">
-      <div class="entry-row">
-        <strong>DevOps Engineer — TCRM Platform</strong>
-        <span>Июль 2019 — июнь 2021</span>
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Тинькофф</span> <b aria-hidden="true">·</b> Москва</div>
+        <div>Июль 2019 — июнь 2021</div>
       </div>
-      <div class="entry-row entry-sub">
-        <em>Тинькофф</em>
-        <em>Москва</em>
-      </div>
+      <h3>DevOps Engineer — TCRM Platform</h3>
       <ul><li>Участвовал в переносе репозиториев и CI/CD из Bitbucket и TeamCity в GitLab. Вместе с командой масштабировал TCRM при росте нагрузки более чем в 10 раз. Подготовил план миграции с Rancher на Kubernetes.</li>
 <li>Объединил скрипты команды в одно CLI-приложение. Создал сервис управления конфигурациями для более чем 30 приложений. Автоматизировал создание тестовых стендов в OpenStack с помощью Terraform и Ansible.</li>
 <li>Разработал на Python инструмент для канареечных релизов с поэтапным переключением трафика и автоматическим откатом по алертам. Число инцидентов, связанных с релизами, сократилось на 90%.</li></ul>
-    </div>
+    </article>
 
-    <div class="entry">
-      <div class="entry-row">
-        <strong>Руководитель группы технической поддержки</strong>
-        <span>Май 2017 — июль 2019</span>
+    <article class="entry">
+      <div class="chapter-info">
+        <div><span>Тинькофф</span> <b aria-hidden="true">·</b> Москва</div>
+        <div>Май 2017 — июль 2019</div>
       </div>
-      <div class="entry-row entry-sub">
-        <em>Тинькофф</em>
-        <em>Москва</em>
-      </div>
+      <h3>Руководитель группы технической поддержки</h3>
       <ul><li>Руководил круглосуточной поддержкой сайта, мобильного банка и платежей. Расширил команду с 5 до 30 человек. Создал базу знаний и двухнедельный курс, по которому подготовил к дежурствам более 20 сотрудников.</li></ul>
-    </div>
-  </section>
+    </article>
+      </section>
 
-  <section>
-    <h2>Образование</h2>
-    
-    <div class="entry">
-      <div class="entry-row">
-        <strong>Национальный исследовательский ядерный университет «МИФИ»</strong>
-        <span>Москва</span>
-      </div>
-      <div class="entry-row entry-sub">
-        <em>Бакалавриат, информационная безопасность</em>
-        <em>Август 2011 — июль 2015</em>
-      </div>
+    <section id="education" tabindex="-1">
+      <h2>Образование</h2>
       
-    </div>
-  </section>
+        <div class="school">
+          <div class="chapter-info">Москва <b aria-hidden="true">·</b> Август 2011 — июль 2015</div>
+          <h3>Национальный исследовательский ядерный университет «МИФИ»</h3>
+          <p>Бакалавриат, информационная безопасность</p>
+        </div>
+    </section>
 
-  <section>
-    <h2>Ключевые навыки</h2>
-    <div class="skills">
-      <p><strong>Языки:</strong> Python, Java, Go, Bash</p>
+      <section id="skills" tabindex="-1">
+        <h2>Ключевые навыки</h2>
+        <div class="skills"><p><strong>Языки:</strong> Python, Java, Go, Bash</p>
 <p><strong>Мониторинг:</strong> Prometheus, Alertmanager, VictoriaMetrics, Grafana, Loki, VictoriaLogs, Vector, OpenTelemetry, Tempo</p>
 <p><strong>CI/CD:</strong> GitLab CI/CD, Argo CD, Jenkins</p>
 <p><strong>Контейнеры и оркестрация:</strong> Kubernetes (GKE), Docker, Helm, Kustomize</p>
@@ -215,14 +190,13 @@
 <p><strong>Базы данных и брокеры сообщений:</strong> PostgreSQL, Cassandra, Redis, Elasticsearch, Apache Kafka, RabbitMQ</p>
 <p><strong>Инфраструктура:</strong> Linux, Terraform, Ansible, Puppet, Chef, Vault</p>
 <p><strong>Балансировка и сети:</strong> HAProxy, NGINX, Envoy, Istio</p>
-<p><strong>Практики:</strong> Управление инцидентами, on-call, RCA, постмортемы, IaC, SLI/SLO (Sloth), Opsgenie, JSM</p>
+<p><strong>Практики:</strong> Управление инцидентами, on-call, RCA, постмортемы, IaC, SLI/SLO (Sloth), Opsgenie, JSM</p></div>
+      </section></template>
+        <footer class="resume-footer">
+          <a href="#start">Back to top</a>
+          <a href="./" class="about-link">About me</a>
+        </footer>
+      </main>
     </div>
-  </section></template>
-
-      <div class="resume-footer">
-        <a href="./resume.pdf">Download PDF</a>
-      </div>
-    </div>
-    <script type="module" src="./resume.js"></script>
   </body>
 </html>
