@@ -122,3 +122,13 @@
     break-inside: avoid;
   }
 }
+
+/* Education: keep the dates under the location as the degree wraps. */
+@media (min-width: 541px) {
+  .entry:not(:has(ul)) .entry-row {
+    flex-wrap: nowrap;
+  }
+  .entry:not(:has(ul)) .entry-sub > :first-child {
+    text-wrap: balance;
+  }
+}
